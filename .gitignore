@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+pool.jsonl
+bm25_index/
+retrieval_cache.json
