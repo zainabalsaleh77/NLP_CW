@@ -1,0 +1,1442 @@
+[
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a7df2be5542995ed0d1667b",
+  "kind": "S0",
+  "in": 88,
+  "out": 4,
+  "sec": 0.534,
+  "reply": "NCAA."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a7df2be5542995ed0d1667b",
+  "kind": "RAG_k5",
+  "in": 553,
+  "out": 4,
+  "sec": 1.878,
+  "reply": "NCAA."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a7df2be5542995ed0d1667b",
+  "kind": "RAG_k10",
+  "in": 1249,
+  "out": 4,
+  "sec": 0.417,
+  "reply": "NCAA."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a7df2be5542995ed0d1667b",
+  "kind": "MI_round1",
+  "in": 560,
+  "out": 152,
+  "sec": 1.182,
+  "reply": "{\n  \"found\": {\n    \"team_name\": \"Texas Tech Red Raiders baseball team\",\n    \"university\": \"Texas Tech University\",\n    \"conference\": \"Big 12 Conference\",\n    \"home_venue\": \"Dan Law Field at Rip Griffi"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8cd6e5554299441c6b9f1e",
+  "kind": "S0",
+  "in": 69,
+  "out": 7,
+  "sec": 0.274,
+  "reply": "Television playhouse."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8cd6e5554299441c6b9f1e",
+  "kind": "RAG_k5",
+  "in": 869,
+  "out": 3,
+  "sec": 1.019,
+  "reply": "No."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8cd6e5554299441c6b9f1e",
+  "kind": "RAG_k10",
+  "in": 1542,
+  "out": 3,
+  "sec": 0.275,
+  "reply": "No."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8cd6e5554299441c6b9f1e",
+  "kind": "MI_round1",
+  "in": 876,
+  "out": 677,
+  "sec": 5.203,
+  "reply": "{\n  \"found\": {\n    \"title\": \"The After-Dinner Joke\",\n    \"description\": \"A television play in the epic form written by Caryl Churchill for the BBC1 'Play for Today' series, broadcast on 14 February 19"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ae6cf3f5542991bbc97617a",
+  "kind": "S0",
+  "in": 57,
+  "out": 4,
+  "sec": 0.238,
+  "reply": "Guanche."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ae6cf3f5542991bbc97617a",
+  "kind": "RAG_k5",
+  "in": 790,
+  "out": 3,
+  "sec": 0.307,
+  "reply": "No."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ae6cf3f5542991bbc97617a",
+  "kind": "RAG_k10",
+  "in": 1408,
+  "out": 5,
+  "sec": 0.426,
+  "reply": "Guanche."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ae6cf3f5542991bbc97617a",
+  "kind": "MI_round1",
+  "in": 797,
+  "out": 149,
+  "sec": 1.415,
+  "reply": "{\n  \"found\": [],\n  \"missing\": {\n    \"information_needed\": [\n      {\n        \"detail\": \"No information about Achuguayo or any deity associated with Tenerife or the Canary Islands was found in the provi"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab323da554299233954ff28",
+  "kind": "S0",
+  "in": 48,
+  "out": 11,
+  "sec": 0.309,
+  "reply": "*Doctor Who* (2013)."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab323da554299233954ff28",
+  "kind": "RAG_k5",
+  "in": 654,
+  "out": 3,
+  "sec": 0.309,
+  "reply": "No."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab323da554299233954ff28",
+  "kind": "RAG_k10",
+  "in": 1197,
+  "out": 6,
+  "sec": 0.703,
+  "reply": "Paddington 2."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab323da554299233954ff28",
+  "kind": "MI_round1",
+  "in": 661,
+  "out": 345,
+  "sec": 5.199,
+  "reply": "{\n  \"found\": {\n    \"films_with_twelfth_doctor\": [\n      {\n        \"title\": \"In the Loop\",\n        \"role\": \"Malcolm Tucker (spin doctor)\",\n        \"actor\": \"Peter Capaldi\",\n        \"note\": \"Peter Capal"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ae6ace95542992ae0d16388",
+  "kind": "S0",
+  "in": 57,
+  "out": 6,
+  "sec": 0.242,
+  "reply": "*The Athenaeum*"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ae6ace95542992ae0d16388",
+  "kind": "RAG_k5",
+  "in": 834,
+  "out": 3,
+  "sec": 0.333,
+  "reply": "Punch"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ae6ace95542992ae0d16388",
+  "kind": "RAG_k10",
+  "in": 1923,
+  "out": 3,
+  "sec": 0.644,
+  "reply": "Punch"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ae6ace95542992ae0d16388",
+  "kind": "MI_round1",
+  "in": 841,
+  "out": 192,
+  "sec": 2.488,
+  "reply": "{\n  \"found\": [\n    {\n      \"magazine\": \"Punch (magazine)\",\n      \"details\": {\n        \"published_in\": \"London\",\n        \"influential_period\": \"1840s and 1850s\",\n        \"description\": \"A British weekl"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8f46b15542992414482a2b",
+  "kind": "S0",
+  "in": 53,
+  "out": 6,
+  "sec": 0.435,
+  "reply": "Columbus Day."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8f46b15542992414482a2b",
+  "kind": "RAG_k5",
+  "in": 930,
+  "out": 5,
+  "sec": 0.285,
+  "reply": "Memorial Day."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8f46b15542992414482a2b",
+  "kind": "RAG_k10",
+  "in": 1661,
+  "out": 5,
+  "sec": 0.33,
+  "reply": "Memorial Day."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8f46b15542992414482a2b",
+  "kind": "MI_round1",
+  "in": 937,
+  "out": 151,
+  "sec": 2.082,
+  "reply": "{\n  \"found\": {\n    \"event\": \"Indianapolis 500 Race\",\n    \"host_band\": \"Purdue All-American Marching Band\",\n    \"host_since\": \"1927\"\n  },\n  \"missing\": {\n    \"holiday_weekend\": \"The specific holiday wee"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab6f4b95542995eadef00fa",
+  "kind": "S0",
+  "in": 51,
+  "out": 7,
+  "sec": 0.272,
+  "reply": "Ralph Steadman."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab6f4b95542995eadef00fa",
+  "kind": "RAG_k5",
+  "in": 649,
+  "out": 3,
+  "sec": 0.323,
+  "reply": "No."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab6f4b95542995eadef00fa",
+  "kind": "RAG_k10",
+  "in": 1140,
+  "out": 6,
+  "sec": 0.291,
+  "reply": "John R. Neill"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab6f4b95542995eadef00fa",
+  "kind": "MI_round1",
+  "in": 656,
+  "out": 629,
+  "sec": 15.572,
+  "reply": "{\n  \"found\": {\n    \"Peter_Brown_songs_and_related_info\": [\n      {\n        \"song\": \"They Only Come Out at Night\",\n        \"year\": 1984,\n        \"chart_performance\": {\n          \"dance_chart\": {\n      "
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab7c5c05542991d322237be",
+  "kind": "S0",
+  "in": 50,
+  "out": 6,
+  "sec": 0.254,
+  "reply": "Encephalartos."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab7c5c05542991d322237be",
+  "kind": "RAG_k5",
+  "in": 545,
+  "out": 6,
+  "sec": 0.267,
+  "reply": "Encephalartos."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab7c5c05542991d322237be",
+  "kind": "RAG_k10",
+  "in": 1018,
+  "out": 6,
+  "sec": 0.541,
+  "reply": "Encephalartos."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab7c5c05542991d322237be",
+  "kind": "MI_round1",
+  "in": 552,
+  "out": 439,
+  "sec": 3.057,
+  "reply": "{\n  \"found\": {\n    \"Cylindropuntia\": {\n      \"native_regions\": [\"Mojave Desert\", \"Sonoran Desert\", \"Colorado Desert\"],\n      \"continent\": \"North America\"\n    },\n    \"Encephalartos\": {\n      \"native_re"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab708da5542991d32223764",
+  "kind": "S0",
+  "in": 53,
+  "out": 6,
+  "sec": 0.455,
+  "reply": "19th century."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab708da5542991d32223764",
+  "kind": "RAG_k5",
+  "in": 1020,
+  "out": 7,
+  "sec": 0.443,
+  "reply": "William G. Dever."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab708da5542991d32223764",
+  "kind": "RAG_k10",
+  "in": 1535,
+  "out": 6,
+  "sec": 0.484,
+  "reply": "1933."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab708da5542991d32223764",
+  "kind": "MI_round1",
+  "in": 1027,
+  "out": 147,
+  "sec": 2.996,
+  "reply": "{\n  \"found\": {\n    \"bibilical_Midian_location_statement\": {\n      \"source\": \"Midian\",\n      \"text\": \"William G. Dever states that biblical Midian was in the 'northwest Arabian Peninsula, on the east s"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8787b45542994846c1cd97",
+  "kind": "S0",
+  "in": 45,
+  "out": 6,
+  "sec": 0.287,
+  "reply": "1946."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8787b45542994846c1cd97",
+  "kind": "RAG_k5",
+  "in": 1421,
+  "out": 6,
+  "sec": 0.264,
+  "reply": "1974."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8787b45542994846c1cd97",
+  "kind": "RAG_k10",
+  "in": 2319,
+  "out": 6,
+  "sec": 0.275,
+  "reply": "1974."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8787b45542994846c1cd97",
+  "kind": "MI_round1",
+  "in": 1428,
+  "out": 116,
+  "sec": 1.667,
+  "reply": "{\n  \"found\": {\n    \"artist\": \"Tom Kitt\",\n    \"musical\": \"Next to Normal\",\n    \"year_of_birth\": \"1974\"\n  },\n  \"missing\": {\n    \"missing_information\": [\n      {\n        \"detail\": \"The specific year of b"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a756e825542992d0ec05f90",
+  "kind": "S0",
+  "in": 45,
+  "out": 4,
+  "sec": 0.251,
+  "reply": "Famous."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a756e825542992d0ec05f90",
+  "kind": "RAG_k5",
+  "in": 781,
+  "out": 4,
+  "sec": 0.319,
+  "reply": "Studio band."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a756e825542992d0ec05f90",
+  "kind": "RAG_k10",
+  "in": 1710,
+  "out": 4,
+  "sec": 0.295,
+  "reply": "studio band."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a756e825542992d0ec05f90",
+  "kind": "MI_round1",
+  "in": 788,
+  "out": 249,
+  "sec": 2.449,
+  "reply": "{\n  \"found\": {\n    \"event\": \"The Beatles stopped touring commercially after their 1966 US tour.\",\n    \"context\": \"The Beatles became a studio band and focused exclusively on record production after th"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a790fd3554299029c4b5ef3",
+  "kind": "S0",
+  "in": 53,
+  "out": 4,
+  "sec": 0.404,
+  "reply": "Jean Renoir"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a790fd3554299029c4b5ef3",
+  "kind": "RAG_k5",
+  "in": 629,
+  "out": 7,
+  "sec": 0.801,
+  "reply": "Grigori Aleksandrov."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a790fd3554299029c4b5ef3",
+  "kind": "RAG_k10",
+  "in": 1518,
+  "out": 6,
+  "sec": 0.298,
+  "reply": "Grigori Aleksandrov"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a790fd3554299029c4b5ef3",
+  "kind": "MI_round1",
+  "in": 636,
+  "out": 186,
+  "sec": 1.275,
+  "reply": "{\n  \"found\": {\n    \"film_title\": \"The Beautiful Person\",\n    \"director\": \"Christophe Honor\u00e9\",\n    \"birth_month\": \"January\",\n    \"birth_year\": \"1903\"\n  },\n  \"missing\": {\n    \"film_title_romance_sentime"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a80d3a855429938b6142200",
+  "kind": "S0",
+  "in": 42,
+  "out": 3,
+  "sec": 0.255,
+  "reply": "Yes."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a80d3a855429938b6142200",
+  "kind": "RAG_k5",
+  "in": 786,
+  "out": 3,
+  "sec": 0.257,
+  "reply": "Yes."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a80d3a855429938b6142200",
+  "kind": "RAG_k10",
+  "in": 1209,
+  "out": 3,
+  "sec": 0.261,
+  "reply": "Yes."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a80d3a855429938b6142200",
+  "kind": "MI_round1",
+  "in": 793,
+  "out": 359,
+  "sec": 5.728,
+  "reply": "{\n  \"found\": {\n    \"Paul_Heyse\": {\n      \"role\": \"German writer and translator\",\n      \"works\": [\n        \"novels\",\n        \"poetry\",\n        \"177 short stories\",\n        \"about sixty dramas\",\n       "
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8cbb3e554299653c1aa0fd",
+  "kind": "S0",
+  "in": 65,
+  "out": 25,
+  "sec": 0.368,
+  "reply": "*Dudu* comes from *Dudu* (1883) by **Iosif Vulcan**."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8cbb3e554299653c1aa0fd",
+  "kind": "RAG_k5",
+  "in": 845,
+  "out": 8,
+  "sec": 0.611,
+  "reply": "Thus Spoke Zarathustra"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8cbb3e554299653c1aa0fd",
+  "kind": "RAG_k10",
+  "in": 1491,
+  "out": 8,
+  "sec": 0.326,
+  "reply": "Thus Spoke Zarathustra"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8cbb3e554299653c1aa0fd",
+  "kind": "MI_round1",
+  "in": 852,
+  "out": 288,
+  "sec": 2.019,
+  "reply": "{\n  \"found\": {\n    \"novel_name\": \"Thus Spoke Zarathustra: A Book for All and None\",\n    \"author\": \"Friedrich Nietzsche\",\n    \"publication_range\": {\n      \"start_year\": 1883,\n      \"end_year\": 1891\n   "
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab67b5755429954757d32ec",
+  "kind": "S0",
+  "in": 60,
+  "out": 4,
+  "sec": 0.833,
+  "reply": "Coreg."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab67b5755429954757d32ec",
+  "kind": "RAG_k5",
+  "in": 660,
+  "out": 6,
+  "sec": 0.316,
+  "reply": "Carvedilol."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab67b5755429954757d32ec",
+  "kind": "RAG_k10",
+  "in": 1242,
+  "out": 3,
+  "sec": 0.594,
+  "reply": "Coreg"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5ab67b5755429954757d32ec",
+  "kind": "MI_round1",
+  "in": 667,
+  "out": 523,
+  "sec": 8.189,
+  "reply": "{\n  \"found\": {\n    \"beta_blocker\": {\n      \"description\": \"An adrenergic antagonist that blocks beta-adrenergic receptors (\u03b2-adrenoceptors).\",\n      \"example\": {\n        \"selective\": [\n          {\n   "
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a908fc855429916514e74f6",
+  "kind": "S0",
+  "in": 49,
+  "out": 6,
+  "sec": 12.819,
+  "reply": "University of New Haven."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a908fc855429916514e74f6",
+  "kind": "RAG_k5",
+  "in": 780,
+  "out": 6,
+  "sec": 0.524,
+  "reply": "University of West Florida."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a908fc855429916514e74f6",
+  "kind": "RAG_k10",
+  "in": 1496,
+  "out": 6,
+  "sec": 0.513,
+  "reply": "University of West Florida."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a908fc855429916514e74f6",
+  "kind": "MI_round1",
+  "in": 787,
+  "out": 197,
+  "sec": 1.489,
+  "reply": "{\n  \"found\": {\n    \"University_of_West_Florida_campus_size\": \"1600 acres\",\n    \"University_of_West_Florida_location\": \"Pensacola, Florida, United States\"\n  },\n  \"missing\": {\n    \"University_of_New_Hav"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8001fe5542995d8a8ddf3f",
+  "kind": "S0",
+  "in": 82,
+  "out": 5,
+  "sec": 0.276,
+  "reply": "1680"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8001fe5542995d8a8ddf3f",
+  "kind": "RAG_k5",
+  "in": 695,
+  "out": 5,
+  "sec": 0.306,
+  "reply": "2240"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8001fe5542995d8a8ddf3f",
+  "kind": "RAG_k10",
+  "in": 1353,
+  "out": 5,
+  "sec": 0.274,
+  "reply": "2240"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a8001fe5542995d8a8ddf3f",
+  "kind": "MI_round1",
+  "in": 702,
+  "out": 393,
+  "sec": 4.191,
+  "reply": "{\n  \"found\": {\n    \"Gunstock_Mountain_elevation\": {\n      \"value\": \"greater than 2240 feet\",\n      \"source\": \"Gunstock Mountain description\"\n    },\n    \"Gunstock_Mountain_location\": {\n      \"value\": \""
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5abdd8c55542991f66106069",
+  "kind": "S0",
+  "in": 55,
+  "out": 4,
+  "sec": 2.866,
+  "reply": "Mexican."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5abdd8c55542991f66106069",
+  "kind": "RAG_k5",
+  "in": 516,
+  "out": 4,
+  "sec": 0.248,
+  "reply": "Mexican."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5abdd8c55542991f66106069",
+  "kind": "RAG_k10",
+  "in": 965,
+  "out": 3,
+  "sec": 0.25,
+  "reply": "American."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5abdd8c55542991f66106069",
+  "kind": "MI_round1",
+  "in": 523,
+  "out": 160,
+  "sec": 1.257,
+  "reply": "{\n  \"found\": {\n    \"100_Rifles_starring_actress\": {\n      \"name\": \"Raquel Welch\",\n      \"nationality\": \"American\"\n    }\n  },\n  \"missing\": {\n    \"is_Raquel_Welch_known_as_an_actress_and_singer\": true,\n"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a7470ca55429929fddd8429",
+  "kind": "S0",
+  "in": 60,
+  "out": 5,
+  "sec": 0.245,
+  "reply": "Trigg Hound"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a7470ca55429929fddd8429",
+  "kind": "RAG_k5",
+  "in": 1024,
+  "out": 3,
+  "sec": 0.275,
+  "reply": "No."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a7470ca55429929fddd8429",
+  "kind": "RAG_k10",
+  "in": 1510,
+  "out": 5,
+  "sec": 0.395,
+  "reply": "Trigg Hound"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a7470ca55429929fddd8429",
+  "kind": "MI_round1",
+  "in": 1031,
+  "out": 753,
+  "sec": 5.493,
+  "reply": "{\n  \"found\": {\n    \"Swedish Vallhund\": {\n      \"details\": {\n        \"origin\": \"Sweden\",\n        \"original_role\": \"herding dog (drover and herder of cows)\",\n        \"revival_efforts\": \"revived by Bjorn"
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a734b025542994cef4bc50b",
+  "kind": "S0",
+  "in": 48,
+  "out": 6,
+  "sec": 0.291,
+  "reply": "Utopian socialism."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a734b025542994cef4bc50b",
+  "kind": "RAG_k5",
+  "in": 922,
+  "out": 5,
+  "sec": 0.326,
+  "reply": "Owenism."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a734b025542994cef4bc50b",
+  "kind": "RAG_k10",
+  "in": 2051,
+  "out": 5,
+  "sec": 0.308,
+  "reply": "Owenism."
+ },
+ {
+  "model": "ministral-8b-2512",
+  "id": "5a734b025542994cef4bc50b",
+  "kind": "MI_round1",
+  "in": 929,
+  "out": 377,
+  "sec": 2.382,
+  "reply": "{\n  \"found\": {\n    \"Forestville_Commonwealth_description\": \"Forestville Commonwealth is an archaeological site and national historic district located in Earlton, Greene County, New York. It contains s"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a7df2be5542995ed0d1667b",
+  "kind": "S0",
+  "in": 100,
+  "out": 6,
+  "sec": 0.409,
+  "reply": "Big 12 Conference"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a7df2be5542995ed0d1667b",
+  "kind": "RAG_k5",
+  "in": 565,
+  "out": 6,
+  "sec": 0.328,
+  "reply": "Big 12 Conference"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a7df2be5542995ed0d1667b",
+  "kind": "RAG_k10",
+  "in": 1261,
+  "out": 3,
+  "sec": 0.359,
+  "reply": "Division I"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a7df2be5542995ed0d1667b",
+  "kind": "MI_round1",
+  "in": 572,
+  "out": 125,
+  "sec": 0.94,
+  "reply": "{\"found\": [\"The Texas Tech Red Raiders baseball team represents Texas Tech University in NCAA Division I college baseball.\", \"The team competes in the Big 12 Conference.\", \"The team plays at Dan Law F"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8cd6e5554299441c6b9f1e",
+  "kind": "S0",
+  "in": 81,
+  "out": 3,
+  "sec": 0.341,
+  "reply": "theatre"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8cd6e5554299441c6b9f1e",
+  "kind": "RAG_k5",
+  "in": 881,
+  "out": 2,
+  "sec": 0.302,
+  "reply": "no"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8cd6e5554299441c6b9f1e",
+  "kind": "RAG_k10",
+  "in": 1554,
+  "out": 4,
+  "sec": 0.471,
+  "reply": "political theatre"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8cd6e5554299441c6b9f1e",
+  "kind": "MI_round1",
+  "in": 888,
+  "out": 161,
+  "sec": 1.385,
+  "reply": "{\"found\": [\"The After-Dinner Joke is a television play in the epic form written by Caryl Churchill.\", \"It was broadcast on 14 February 1978 as part of the BBC1 'Play for Today' series.\"], \"missing\": ["
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ae6cf3f5542991bbc97617a",
+  "kind": "S0",
+  "in": 69,
+  "out": 3,
+  "sec": 0.357,
+  "reply": "Guanche"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ae6cf3f5542991bbc97617a",
+  "kind": "RAG_k5",
+  "in": 802,
+  "out": 2,
+  "sec": 0.386,
+  "reply": "No"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ae6cf3f5542991bbc97617a",
+  "kind": "RAG_k10",
+  "in": 1420,
+  "out": 5,
+  "sec": 0.476,
+  "reply": "Guanche religion"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ae6cf3f5542991bbc97617a",
+  "kind": "MI_round1",
+  "in": 809,
+  "out": 48,
+  "sec": 0.895,
+  "reply": "{\"found\": [], \"missing\": [\"The specific religion or cultural tradition associated with the god Achuguayo in Tenerife, including its historical or mythological context.\"], \"query\": \"Achuguayo god relig"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab323da554299233954ff28",
+  "kind": "S0",
+  "in": 60,
+  "out": 5,
+  "sec": 1.037,
+  "reply": "Paddington 2"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab323da554299233954ff28",
+  "kind": "RAG_k5",
+  "in": 666,
+  "out": 3,
+  "sec": 0.275,
+  "reply": "Paddington"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab323da554299233954ff28",
+  "kind": "RAG_k10",
+  "in": 1209,
+  "out": 5,
+  "sec": 0.494,
+  "reply": "Paddington 2"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab323da554299233954ff28",
+  "kind": "MI_round1",
+  "in": 673,
+  "out": 48,
+  "sec": 1.629,
+  "reply": "{\n  \"found\": [],\n  \"missing\": [\"The name of the film directed by Paul King that features the Twelfth Doctor from Doctor Who\"],\n  \"query\": \"Paul King film featuring the Twelfth Doctor Doctor Who\"\n}"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ae6ace95542992ae0d16388",
+  "kind": "S0",
+  "in": 69,
+  "out": 3,
+  "sec": 0.613,
+  "reply": "Punch"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ae6ace95542992ae0d16388",
+  "kind": "RAG_k5",
+  "in": 846,
+  "out": 3,
+  "sec": 0.434,
+  "reply": "Punch"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ae6ace95542992ae0d16388",
+  "kind": "RAG_k10",
+  "in": 1935,
+  "out": 3,
+  "sec": 0.512,
+  "reply": "Punch"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ae6ace95542992ae0d16388",
+  "kind": "MI_round1",
+  "in": 853,
+  "out": 44,
+  "sec": 0.652,
+  "reply": "{\"found\": [\"Punch (magazine) was published in London and was influential in the 1840s and 1850s.\"], \"missing\": [], \"query\": null}"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8f46b15542992414482a2b",
+  "kind": "S0",
+  "in": 65,
+  "out": 4,
+  "sec": 0.477,
+  "reply": "Memorial Day"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8f46b15542992414482a2b",
+  "kind": "RAG_k5",
+  "in": 942,
+  "out": 7,
+  "sec": 0.42,
+  "reply": "Indianapolis 500"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8f46b15542992414482a2b",
+  "kind": "RAG_k10",
+  "in": 1673,
+  "out": 5,
+  "sec": 0.515,
+  "reply": "Memorial Day weekend"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8f46b15542992414482a2b",
+  "kind": "MI_round1",
+  "in": 949,
+  "out": 89,
+  "sec": 0.842,
+  "reply": "{\"found\": [\"The Purdue All-American Marching Band (AAMB) is the host band of the Indianapolis 500 race.\", \"The AAMB has held the position of host band since 1927.\"], \"missing\": [\"The specific holiday "
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab6f4b95542995eadef00fa",
+  "kind": "S0",
+  "in": 63,
+  "out": 4,
+  "sec": 0.5,
+  "reply": "Rockwell Kent"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab6f4b95542995eadef00fa",
+  "kind": "RAG_k5",
+  "in": 661,
+  "out": 2,
+  "sec": 0.56,
+  "reply": "no"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab6f4b95542995eadef00fa",
+  "kind": "RAG_k10",
+  "in": 1152,
+  "out": 6,
+  "sec": 0.35,
+  "reply": "John R. Neill"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab6f4b95542995eadef00fa",
+  "kind": "MI_round1",
+  "in": 668,
+  "out": 52,
+  "sec": 0.64,
+  "reply": "{\"found\": [], \"missing\": [\"The illustrator of the 1931 book 'Von Dem Alten Kloster' by Herman Solnik\"], \"query\": \"illustrator of Von Dem Alten Kloster Herman Solnik 1931\"}"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab7c5c05542991d322237be",
+  "kind": "S0",
+  "in": 62,
+  "out": 5,
+  "sec": 0.345,
+  "reply": "Encephalartos"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab7c5c05542991d322237be",
+  "kind": "RAG_k5",
+  "in": 557,
+  "out": 5,
+  "sec": 0.559,
+  "reply": "Encephalartos"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab7c5c05542991d322237be",
+  "kind": "RAG_k10",
+  "in": 1030,
+  "out": 5,
+  "sec": 0.321,
+  "reply": "Encephalartos"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab7c5c05542991d322237be",
+  "kind": "MI_round1",
+  "in": 564,
+  "out": 90,
+  "sec": 0.953,
+  "reply": "{\"found\": [\"Encephalartos is a genus of cycad native to Africa.\", \"Cylindropuntia acanthocarpa is native to the Mojave, Sonoran, and Colorado Deserts of North America.\"], \"missing\": [\"Confirmation tha"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab708da5542991d32223764",
+  "kind": "S0",
+  "in": 65,
+  "out": 2,
+  "sec": 0.395,
+  "reply": "no"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab708da5542991d32223764",
+  "kind": "RAG_k5",
+  "in": 1032,
+  "out": 2,
+  "sec": 0.435,
+  "reply": "no"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab708da5542991d32223764",
+  "kind": "RAG_k10",
+  "in": 1547,
+  "out": 11,
+  "sec": 0.37,
+  "reply": "November 27, 1933"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab708da5542991d32223764",
+  "kind": "MI_round1",
+  "in": 1039,
+  "out": 50,
+  "sec": 0.626,
+  "reply": "{\"found\": [], \"missing\": [\"The birth year of William G. Dever, the person who stated that biblical Midian was in the 'northwest Arabian Peninsula'\"], \"query\": \"William G. Dever birth year\"}"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8787b45542994846c1cd97",
+  "kind": "S0",
+  "in": 57,
+  "out": 5,
+  "sec": 0.306,
+  "reply": "2009"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8787b45542994846c1cd97",
+  "kind": "RAG_k5",
+  "in": 1433,
+  "out": 5,
+  "sec": 0.589,
+  "reply": "1974"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8787b45542994846c1cd97",
+  "kind": "RAG_k10",
+  "in": 2331,
+  "out": 5,
+  "sec": 0.307,
+  "reply": "1974"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8787b45542994846c1cd97",
+  "kind": "MI_round1",
+  "in": 1440,
+  "out": 83,
+  "sec": 1.657,
+  "reply": "{\"found\": [\"The musical 'Next to Normal' features music by Tom Kitt, an American composer born on February 28, 1974.\"], \"missing\": [\"The specific artist (other than Tom Kitt) who contributed music to "
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a756e825542992d0ec05f90",
+  "kind": "S0",
+  "in": 57,
+  "out": 3,
+  "sec": 0.316,
+  "reply": "Famous"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a756e825542992d0ec05f90",
+  "kind": "RAG_k5",
+  "in": 793,
+  "out": 3,
+  "sec": 0.39,
+  "reply": "studio band"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a756e825542992d0ec05f90",
+  "kind": "RAG_k10",
+  "in": 1722,
+  "out": 3,
+  "sec": 0.372,
+  "reply": "studio band"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a756e825542992d0ec05f90",
+  "kind": "MI_round1",
+  "in": 800,
+  "out": 134,
+  "sec": 1.641,
+  "reply": "{\"found\": [\"Dark Horse (George Harrison album) was released in December 1974.\", \"The album is associated with George Harrison's controversial North American tour in November and December 1974.\", \"The "
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a790fd3554299029c4b5ef3",
+  "kind": "S0",
+  "in": 65,
+  "out": 2,
+  "sec": 0.306,
+  "reply": "yes"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a790fd3554299029c4b5ef3",
+  "kind": "RAG_k5",
+  "in": 641,
+  "out": 2,
+  "sec": 0.344,
+  "reply": "yes"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a790fd3554299029c4b5ef3",
+  "kind": "RAG_k10",
+  "in": 1530,
+  "out": 6,
+  "sec": 0.374,
+  "reply": "Grigori Aleksandrov"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a790fd3554299029c4b5ef3",
+  "kind": "MI_round1",
+  "in": 648,
+  "out": 81,
+  "sec": 0.822,
+  "reply": "{\"found\": [\"Grigori Vasilyevich Aleksandrov (born 23 January 1903) was a Soviet film director\", \"Romance sentimentale is a French film\"], \"missing\": [\"The director of Romance sentimentale\", \"Confirmat"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a80d3a855429938b6142200",
+  "kind": "S0",
+  "in": 54,
+  "out": 2,
+  "sec": 2.764,
+  "reply": "yes"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a80d3a855429938b6142200",
+  "kind": "RAG_k5",
+  "in": 798,
+  "out": 2,
+  "sec": 0.573,
+  "reply": "yes"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a80d3a855429938b6142200",
+  "kind": "RAG_k10",
+  "in": 1221,
+  "out": 2,
+  "sec": 0.498,
+  "reply": "yes"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a80d3a855429938b6142200",
+  "kind": "MI_round1",
+  "in": 805,
+  "out": 98,
+  "sec": 1.097,
+  "reply": "{\"found\": [\"Paul Heyse was a distinguished German writer and translator, known for novels, poetry, short stories, and dramas.\", \"James Baldwin was an American writer and social critic, known for essay"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8cbb3e554299653c1aa0fd",
+  "kind": "S0",
+  "in": 77,
+  "out": 2,
+  "sec": 0.486,
+  "reply": "yes"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8cbb3e554299653c1aa0fd",
+  "kind": "RAG_k5",
+  "in": 857,
+  "out": 8,
+  "sec": 0.405,
+  "reply": "Thus Spoke Zarathustra"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8cbb3e554299653c1aa0fd",
+  "kind": "RAG_k10",
+  "in": 1503,
+  "out": 8,
+  "sec": 0.496,
+  "reply": "Thus Spoke Zarathustra"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8cbb3e554299653c1aa0fd",
+  "kind": "MI_round1",
+  "in": 864,
+  "out": 150,
+  "sec": 2.254,
+  "reply": "{\"found\": {\"novel_title\": \"Thus Spoke Zarathustra\", \"author\": \"Friedrich Nietzsche\", \"publication_years\": [1883, 1891], \"language\": \"German\", \"translated_titles\": [\"Thus Spake Zarathustra\"]}, \"missing"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab67b5755429954757d32ec",
+  "kind": "S0",
+  "in": 72,
+  "out": 3,
+  "sec": 0.308,
+  "reply": "Coreg"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab67b5755429954757d32ec",
+  "kind": "RAG_k5",
+  "in": 672,
+  "out": 5,
+  "sec": 0.394,
+  "reply": "Carvedilol"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab67b5755429954757d32ec",
+  "kind": "RAG_k10",
+  "in": 1254,
+  "out": 3,
+  "sec": 0.613,
+  "reply": "Coreg"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5ab67b5755429954757d32ec",
+  "kind": "MI_round1",
+  "in": 679,
+  "out": 161,
+  "sec": 1.694,
+  "reply": "{\"found\": [\"Tolvaptan is a selective, competitive vasopressin receptor 2 antagonist used to treat hyponatremia associated with congestive heart failure.\", \"Denopamine is a cardiotonic drug which acts "
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a908fc855429916514e74f6",
+  "kind": "S0",
+  "in": 61,
+  "out": 5,
+  "sec": 0.478,
+  "reply": "University of West Florida"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a908fc855429916514e74f6",
+  "kind": "RAG_k5",
+  "in": 792,
+  "out": 5,
+  "sec": 0.773,
+  "reply": "University of West Florida"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a908fc855429916514e74f6",
+  "kind": "RAG_k10",
+  "in": 1508,
+  "out": 5,
+  "sec": 0.454,
+  "reply": "University of West Florida"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a908fc855429916514e74f6",
+  "kind": "MI_round1",
+  "in": 799,
+  "out": 115,
+  "sec": 0.957,
+  "reply": "{\"found\": {\"University of West Florida\": {\"name\": \"University of West Florida\", \"campus_size_acres\": 1600, \"location\": \"Pensacola, Florida, United States\", \"established\": 1963}}, \"missing\": {\"Universi"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8001fe5542995d8a8ddf3f",
+  "kind": "S0",
+  "in": 94,
+  "out": 5,
+  "sec": 0.368,
+  "reply": "1680"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8001fe5542995d8a8ddf3f",
+  "kind": "RAG_k5",
+  "in": 707,
+  "out": 5,
+  "sec": 0.416,
+  "reply": "2240"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8001fe5542995d8a8ddf3f",
+  "kind": "RAG_k10",
+  "in": 1365,
+  "out": 5,
+  "sec": 0.591,
+  "reply": "2240"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a8001fe5542995d8a8ddf3f",
+  "kind": "MI_round1",
+  "in": 714,
+  "out": 232,
+  "sec": 1.725,
+  "reply": "{\"found\": {\"Mount Rowe\": {\"elevation\": 1680, \"location\": \"north of Gunstock Mountain\"}, \"Gunstock Mountain\": {\"elevation\": \"greater than 2240 feet (683 m)\", \"rank_in_range\": \"second highest peak in th"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5abdd8c55542991f66106069",
+  "kind": "S0",
+  "in": 67,
+  "out": 3,
+  "sec": 0.397,
+  "reply": "Mexican"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5abdd8c55542991f66106069",
+  "kind": "RAG_k5",
+  "in": 528,
+  "out": 2,
+  "sec": 0.324,
+  "reply": "American"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5abdd8c55542991f66106069",
+  "kind": "RAG_k10",
+  "in": 977,
+  "out": 2,
+  "sec": 0.38,
+  "reply": "American"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5abdd8c55542991f66106069",
+  "kind": "MI_round1",
+  "in": 535,
+  "out": 75,
+  "sec": 0.784,
+  "reply": "{\"found\": [\"100 Rifles is a 1969 western film\", \"The film stars Jim Brown, Burt Reynolds, Raquel Welch, and Fernando Lamas\", \"The film was shot in Spain\"], \"missing\": [\"The nationality of the actress "
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a7470ca55429929fddd8429",
+  "kind": "S0",
+  "in": 72,
+  "out": 5,
+  "sec": 0.647,
+  "reply": "Trigg Hound"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a7470ca55429929fddd8429",
+  "kind": "RAG_k5",
+  "in": 1036,
+  "out": 5,
+  "sec": 1.337,
+  "reply": "Trigg Hound"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a7470ca55429929fddd8429",
+  "kind": "RAG_k10",
+  "in": 1522,
+  "out": 5,
+  "sec": 0.422,
+  "reply": "Trigg Hound"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a7470ca55429929fddd8429",
+  "kind": "MI_round1",
+  "in": 1043,
+  "out": 68,
+  "sec": 0.69,
+  "reply": "{\"found\": [\"The Trigg Hound was originally bred by a colonel in Kentucky.\"], \"missing\": [\"Information about the Old Croatian Sighthound, including its origin, history, and whether it was bred by a col"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a734b025542994cef4bc50b",
+  "kind": "S0",
+  "in": 60,
+  "out": 5,
+  "sec": 0.75,
+  "reply": "Utopian socialism"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a734b025542994cef4bc50b",
+  "kind": "RAG_k5",
+  "in": 934,
+  "out": 4,
+  "sec": 0.394,
+  "reply": "Owenism"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a734b025542994cef4bc50b",
+  "kind": "RAG_k10",
+  "in": 2063,
+  "out": 4,
+  "sec": 0.383,
+  "reply": "Owenism"
+ },
+ {
+  "model": "mistral-small-2603",
+  "id": "5a734b025542994cef4bc50b",
+  "kind": "MI_round1",
+  "in": 941,
+  "out": 113,
+  "sec": 1.172,
+  "reply": "{\"found\": [\"Forestville Commonwealth is an archaeological site and national historic district located at Earlton in Greene County, New York.\", \"It represents the remains of a utopian community built i"
+ }
+]

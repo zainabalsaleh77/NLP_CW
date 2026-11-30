@@ -1,0 +1,33 @@
+20 train questions (seed 0, held-out excluded), paragraphs from real BM25 retrieve(). 429 errors: 0
+
+mistral-small-2603  (price in/out per 1M: $0.15/$0.6)
+  S0         in=    68 out=   3.8 sec=0.54
+  RAG_k5     in=   587 out=   4.4 sec=0.67
+  RAG_k10    in=  1109 out=   3.9 sec=0.75
+  MI_round1  in=   594 out= 113.9 sec=1.15
+  S0            72 tok/q  full Dev $ 0.09
+  S1           591 tok/q  full Dev $ 0.67
+  S1-2k       1113 tok/q  full Dev $ 1.25
+  S2-plain    1820 tok/q  full Dev $ 2.41
+  S2-MI       1820 tok/q  full Dev $ 2.41
+  TOTAL full Dev: 51835 calls, 40.1M tokens, $6.84
+  time: 11.8 h one-at-a-time; rate-limit floor 8.6 h (100 req/min, 100k tok/min)
+  one held-out config (500 q, all 5 systems): $0.46
+  MI JSON valid with found/missing/query: 20/20
+
+ministral-8b-2512  (price in/out per 1M: $0.15/$0.15)
+  S0         in=    56 out=   6.5 sec=0.57
+  RAG_k5     in=   575 out=   5.3 sec=0.50
+  RAG_k10    in=  1097 out=   5.5 sec=0.47
+  MI_round1  in=   582 out= 287.2 sec=4.03
+  S0            63 tok/q  full Dev $ 0.07
+  S1           580 tok/q  full Dev $ 0.64
+  S1-2k       1103 tok/q  full Dev $ 1.22
+  S2-plain    1971 tok/q  full Dev $ 2.19
+  S2-MI       1971 tok/q  full Dev $ 2.19
+  TOTAL full Dev: 51835 calls, 42.1M tokens, $6.32
+  time: 21.7 h one-at-a-time; rate-limit floor 8.6 h (100 req/min, 100k tok/min)
+  one held-out config (500 q, all 5 systems): $0.43
+  MI JSON valid with found/missing/query: 20/20
+
+BM25 sanity (not tuning): questions with both gold paragraphs in top-5: 8 /20; top-10: 11 /20
