@@ -62,4 +62,31 @@ print(len(set(heldout_ids) & set(dev_ids)) == 0)
 hard_by_id = {ex["id"]: ex for ex in hard}
 print(all(hard_by_id[i]["level"] == "hard" for i in heldout_ids))
 bridge_count = sum(hard_by_id[i]["type"] == "bridge" for i in heldout_ids)
-print(bridge_count)                                      
+print(bridge_count)    
+
+EVAL_N = 1000
+
+dev_bridge_ids = [ex["id"] for ex in ds["validation"] if ex["type"] == "bridge"]
+dev_comp_ids   = [ex["id"] for ex in ds["validation"] if ex["type"] != "bridge"]
+
+n_eval_bridge = round(EVAL_N * dev_bridge_share)   # 799
+n_eval_comp   = EVAL_N - n_eval_bridge             # 201
+
+rng_eval = random.Random(SEED)
+eval_ids = sorted(
+    rng_eval.sample(dev_bridge_ids, n_eval_bridge)
+    + rng_eval.sample(dev_comp_ids, n_eval_comp)
+)
+
+with open("final_eval_ids.json", "w") as f:
+    json.dump({
+        "seed": SEED, "n": len(eval_ids),
+        "n_bridge": n_eval_bridge, "n_comparison": n_eval_comp,
+        "note": "Stratified random sample of Dev, matching Dev bridge/comparison share. Frozen before final run.",
+        "ids": eval_ids,
+    }, f)
+
+assert len(eval_ids) == 1000
+assert set(eval_ids) <= set(dev_ids)
+assert not (set(eval_ids) & set(heldout_ids))
+print("final_eval_ids.json OK:", n_eval_bridge, "bridge,", n_eval_comp, "comparison")

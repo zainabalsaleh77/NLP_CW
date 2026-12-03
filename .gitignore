@@ -4,3 +4,6 @@ __pycache__/
 pool.jsonl
 bm25_index/
 retrieval_cache.json
+data/gold/
+perfect_pred.json
+
