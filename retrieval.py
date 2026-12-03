@@ -3,21 +3,23 @@ import os
 import atexit
 import bm25s
 import Stemmer
+import os
+BASE = os.path.dirname(os.path.abspath(__file__))
 
 # --- load the search index and the paragraph pool ---
 stemmer = Stemmer.Stemmer("english")
-retriever = bm25s.BM25.load("bm25_index")
+retriever = bm25s.BM25.load(os.path.join(BASE, "bm25_index"))
 
 titles = []
 texts = []
-with open("pool.jsonl", encoding="utf-8") as f:
+with open(os.path.join(BASE, "pool.jsonl"), encoding="utf-8") as f:
     for line in f:
         p = json.loads(line)
         titles.append(p["title"])
         texts.append(p["text"])
 
 # --- the cache of past searches ---
-CACHE_FILE = "retrieval_cache.json"
+CACHE_FILE = os.path.join(BASE, "retrieval_cache.json")
 if os.path.exists(CACHE_FILE):
     with open(CACHE_FILE, encoding="utf-8") as f:
         cache = json.load(f)
