@@ -1,5 +1,5 @@
 import json, subprocess, sys, tempfile, os
-from evaluate import (gold_from_original, write_subset_gold, write_predictions,
+from evaluate import (gold_from_original, gold_from_hf, write_original_format, write_subset_gold, write_predictions,
                       load_predictions, score_answers, score_retrieval, round2_recovery)
 
 # Tiny fake gold file in the ORIGINAL HotpotQA layout
@@ -86,5 +86,25 @@ print("recovery:", rec)
 assert rec["overall"]["questions_with_miss"] == 3          # a, b, d (c fully found)
 assert abs(rec["overall"]["recovered_any"] - 2 / 3) < 1e-9  # a and d
 assert abs(rec["overall"]["recovered_all"] - 1 / 3) < 1e-9  # only a
+
+# 10) HF-style split -> original layout -> same gold as reading HF directly
+hf_like = [
+    {"id": "a", "question": "q?", "answer": "1957", "type": "bridge", "level": "hard",
+     "supporting_facts": {"title": ["Peter Jacobson", "Fran Drescher"], "sent_id": [0, 0]},
+     "context": {"title": ["Peter Jacobson", "Fran Drescher"], "sentences": [["s1."], ["s2."]]}},
+    {"id": "c", "question": "q2?", "answer": "yes", "type": "comparison", "level": "hard",
+     "supporting_facts": {"title": ["X", "Y"], "sent_id": [0, 0]},
+     "context": {"title": ["X", "Y"], "sentences": [["s3."], ["s4."]]}},
+]
+conv_path = os.path.join(tmp, "converted.json")
+assert write_original_format(hf_like, conv_path) == 2
+assert gold_from_original(conv_path) == gold_from_hf(hf_like)
+perf = {i: g["answer"] for i, g in gold_from_hf(hf_like).items()}
+p2 = os.path.join(tmp, "p2.json")
+write_predictions(perf, p2)
+out = subprocess.run([sys.executable, "hotpot_evaluate_v1.py", p2, conv_path],
+                     capture_output=True, text=True)
+res = eval(out.stdout.strip().splitlines()[-1])
+assert res["em"] == 1.0 and res["f1"] == 1.0
 
 print("ALL TESTS PASSED")

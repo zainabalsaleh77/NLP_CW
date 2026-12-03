@@ -48,6 +48,31 @@ def gold_from_hf(split, ids=None):
     return gold
 
 
+def write_original_format(split, out_path, ids=None):
+    """Convert a Hugging Face split (e.g. ds["validation"]) into the ORIGINAL
+    HotpotQA JSON layout, so the official script can read it. Use this if the
+    original hotpot_dev_distractor_v1.json can't be downloaded."""
+    ids = set(ids) if ids is not None else None
+    data = []
+    for ex in split:
+        if ids is not None and ex["id"] not in ids:
+            continue
+        data.append({
+            "_id": ex["id"],
+            "question": ex["question"],
+            "answer": ex["answer"],
+            "type": ex["type"],
+            "level": ex["level"],
+            "supporting_facts": [[t, s] for t, s in zip(
+                ex["supporting_facts"]["title"], ex["supporting_facts"]["sent_id"])],
+            "context": [[t, list(s)] for t, s in zip(
+                ex["context"]["title"], ex["context"]["sentences"])],
+        })
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(data, f)
+    return len(data)
+
+
 def write_subset_gold(original_gold_path, ids, out_path):
     """Write a copy of the original gold file containing only `ids`.
 
