@@ -3,24 +3,23 @@ from pathlib import Path
 import sys
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
+from config import HELDOUT_IDS_PATH
+from scripts.retrieval import retrieve, search_candidates
 
 
 import json
 import random
-import argparse
 import time
-
 from datasets import load_dataset
-from scripts.retrieval import retrieve, search_candidates
 
 
 
-### RETRIEVAL TESTS
+### FUNCTIONAL RETRIEVAL TESTS
 def test_functionality():
     print("\n### FUNCTIONAL RETRIEVAL TESTS")
-    
     query = "Fran Drescher birth date"
     documents = retrieve(query, k=5)
+
 
     # TEST 1: correct number of documents
     assert len(documents) == 5
@@ -46,14 +45,9 @@ def test_functionality():
 
 
     # TEST 5: document exclusion
-    new_documents = retrieve(
-        query,
-        k=5,
-        exclude_ids=ids
-    )
+    new_documents = retrieve(query, k=5, exclude_ids=ids)
     old_ids = set(ids)
     new_ids = {doc["id"] for doc in new_documents}
-
     assert len(new_documents) == 5
     assert len(new_ids) == 5
     assert not old_ids.intersection(new_ids)
@@ -88,42 +82,38 @@ def test_functionality():
             retrieve(invalid_query, k=invalid_k)
         except ValueError:
             continue
-        raise AssertionError(
-            "Expected ValueError for invalid input."
-        )
+        raise AssertionError("Expected ValueError for invalid input.")
     print("PASS: Invalid input handling")
 
 
     # TEST 9: caching
     search_candidates.cache_clear()
-
     first = retrieve(query, k=5)
     second = retrieve(query, k=5)
     assert first == second
-
     cache_stats = search_candidates.cache_info()
     assert cache_stats.hits == 1
     assert cache_stats.misses == 1
-
     print("PASS: Retrieval caching")
+
+
     print("\nAll 9 functional tests passed!")
 
 
 
-### LOAD DEVELOPMENT QUESTIONS
-
-def load_debug_questions(heldout_ids_path):
+### LOAD TRAINING QUESTIONS
+def load_debug_questions():
     ds = load_dataset("hotpotqa/hotpot_qa", "distractor")
 
-    # Load the existing held-out training IDs
-    with open(heldout_ids_path, encoding="utf-8") as f:
+    # Load existing held-out training question IDs
+    with open(HELDOUT_IDS_PATH, encoding="utf-8") as f:
         split_data = json.load(f)
 
     development_ids = set(split_data["ids"])
     bridge_questions = []
     comparison_questions = []
 
-    # Select questions only from the development subset
+    # Select questions only from the held-out training subset
     for ex in ds["train"]:
         if ex["id"] not in development_ids:
             continue
@@ -132,28 +122,38 @@ def load_debug_questions(heldout_ids_path):
         elif ex["type"] == "comparison":
             comparison_questions.append(ex)
 
-    # Reproducible balanced debug sample
+    # Verify enough questions are available for debugging
+    if len(bridge_questions) < 5 or len(comparison_questions) < 5:
+        raise ValueError("Insufficient development questions for debug sample.")
+
+    # Reproducible balanced sample: 5 bridge + 5 comparison
     rng = random.Random(42)
+
     sample = (
         rng.sample(bridge_questions, 5)
         + rng.sample(comparison_questions, 5)
     )
+
+    print(f"\nDevelopment questions loaded: {len(bridge_questions) + len(comparison_questions)}")
+    print(f"Debug sample size: {len(sample)}")
+    print("Bridge questions: 5")
+    print("Comparison questions: 5")
+
     return sample
 
 
 
 ### CALCULATE RETRIEVAL METRICS
 def calculate_metrics(gold_titles, documents):
+    # Unique gold supporting document titles
     gold = set(gold_titles)
 
-    retrieved = {
-        doc["title"] for doc in documents
-    }
-
+    # Unique retrieved document titles
+    retrieved = {doc["title"] for doc in documents}
     if not gold:
         raise ValueError("Question has no gold supporting titles.")
 
-    # Identify retrieved gold document titles
+    # Identify retrieved gold supporting titles
     found = gold.intersection(retrieved)
 
     # Proportion of required supporting titles retrieved
@@ -162,12 +162,15 @@ def calculate_metrics(gold_titles, documents):
     # Whether all required supporting titles were retrieved
     all_support = int(gold.issubset(retrieved))
 
+    # Identify missing supporting titles
+    missing_titles = sorted(gold - retrieved)
+
     return {
         "gold_found": len(found),
         "gold_total": len(gold),
         "recall": recall,
         "all_support": all_support,
-        "missing_titles": sorted(gold - retrieved)
+        "missing_titles": missing_titles
     }
 
 
@@ -175,43 +178,45 @@ def calculate_metrics(gold_titles, documents):
 ### RETRIEVAL QUALITY DIAGNOSTIC
 def test_retrieval_quality(sample):
     print("\n### RETRIEVAL QUALITY DIAGNOSTIC")
-
     results = []
+
+    # Clear cached searches for uncached retrieval measurements
     search_candidates.cache_clear()
 
     for i, ex in enumerate(sample, start=1):
         question = ex["question"]
         question_type = ex["type"]
         gold_titles = ex["supporting_facts"]["title"]
-
         print(f"\nQuestion {i}: {question}")
         print(f"Type: {question_type}")
-        print(f"Gold titles: {gold_titles}")
+        print(f"Gold titles: {sorted(set(gold_titles))}")
 
+
+        # Compare both standard RAG retrieval budgets
         for k in [5, 10]:
-            start = time.perf_counter()
+            start_time = time.perf_counter()
             documents = retrieve(question, k=k)
-            elapsed = time.perf_counter() - start
-            metrics = calculate_metrics(
-                gold_titles,
-                documents
-            )
+            elapsed_time = time.perf_counter() - start_time
 
+
+            # Calculate retrieval effectiveness
+            metrics = calculate_metrics(gold_titles, documents)
             results.append({
                 "question_id": ex["id"],
                 "question_type": question_type,
                 "k": k,
-                "runtime": elapsed,
+                "runtime": elapsed_time,
                 **metrics
             })
 
-            print(
-                f"Top-{k}: "
-                f"{metrics['gold_found']}/"
-                f"{metrics['gold_total']} gold titles found"
-            )
 
+            # Display individual question results
+            print(f"\nTop-{k}:")
+            print(f"Gold titles found: {metrics['gold_found']}/{metrics['gold_total']}")
+            print(f"Supporting-document recall: {metrics['recall']:.2%}")
+            print(f"All support retrieved: {bool(metrics['all_support'])}")
             print(f"Missing titles: {metrics['missing_titles']}")
+            print(f"Retrieval time: {elapsed_time:.4f}s")
 
     return results
 
@@ -219,10 +224,13 @@ def test_retrieval_quality(sample):
 
 ### SUMMARISE RETRIEVAL METRICS
 def print_summary(results):
-    print("\n### RETRIEVAL SUMMARY")
+    print("\n\n### RETRIEVAL SUMMARY")
+
+    # Calculate overall and question-type-specific results
     for group in ["overall", "bridge", "comparison"]:
-        print(f"\nQuestion type: {group}")
+        print(f"\nQuestion type: {group.upper()}")
         for k in [5, 10]:
+            # Select results for the current group and budget
             selected = [
                 r for r in results
                 if r["k"] == k
@@ -233,21 +241,19 @@ def print_summary(results):
             ]
 
             n = len(selected)
-
             if n == 0:
                 continue
 
-            mean_recall = (
-                sum(r["recall"] for r in selected) / n
-            )
 
-            all_support_rate = (
-                sum(r["all_support"] for r in selected) / n
-            )
+            # Average supporting-document recall
+            mean_recall = sum(r["recall"] for r in selected) / n
 
-            mean_runtime = (
-                sum(r["runtime"] for r in selected) / n
-            )
+            # Proportion of questions with all supporting titles retrieved
+            all_support_rate = sum(r["all_support"] for r in selected) / n
+
+            # Average retrieval runtime
+            mean_runtime = sum(r["runtime"] for r in selected) / n
+
 
             print(f"\nk = {k} | Questions = {n}")
             print(f"Supporting-document recall: {mean_recall:.2%}")
@@ -257,17 +263,7 @@ def print_summary(results):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--heldout",
-        required=True,
-        type=Path,
-        help="Path to heldout_ids.json"
-    )
-
-    args = parser.parse_args()
     test_functionality()
-
-    sample = load_debug_questions(args.heldout)
+    sample = load_debug_questions()
     results = test_retrieval_quality(sample)
     print_summary(results)
