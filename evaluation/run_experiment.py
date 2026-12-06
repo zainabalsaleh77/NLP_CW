@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # evaluate.py
 from evaluate import (write_predictions, score_answers,    # noqa: E402
                       score_retrieval, round2_recovery)
 
-RETRY_DELAYS = [2, 5, 15]   # seconds to wait before attempts 2, 3, 4
+RETRY_DELAYS = [5, 20, 60, 120]   # seconds to wait 
 
 
 def read_jsonl(path):

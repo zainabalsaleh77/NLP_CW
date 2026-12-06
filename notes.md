@@ -44,3 +44,14 @@ run on the deduplicated pool (507,494 paragraphs).
   (stratified on the hard-train type mix). File: data/heldout_ids.json
 - Final evaluation: 1,000 Dev questions, 799 bridge + 201 comparison
   (stratified on the Dev type mix). File: data/final_eval_ids.json. Frozen; evaluated once.
+
+  | Run | EM | F1 | recall | all gold found | tokens/q |
+|---|---|---|---|---|---|
+| B-k (k=5) | 0.376 | 0.485 | 0.646 | 0.388 | 683 |
+| B-2k (k=5) | 0.404 | 0.509 | 0.717 | 0.492 | 1,284 |
+| E2 (k=5) | 0.452 | 0.576 | 0.833 | 0.716 | 2,203 |
+| E3 (k=5) | 0.460 | 0.579 | 0.831 | 0.720 | 2,204 |
+| E4 gap_only (k=5) | 0.458 | 0.570 | 0.811 | 0.676 | 2,365 |
+| E4 gap_plus_question (k=5) | 0.448 | 0.566 | 0.820 | 0.686 | 2,389 |
+| E3 k=3 | 0.452 | 0.562 | 0.769 | 0.630 | 1,516 |
+| E3 k=10 | 0.488 | 0.604 | 0.889 | 0.808 | 4,010 |
