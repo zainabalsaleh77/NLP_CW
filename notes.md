@@ -21,14 +21,26 @@
 @"
 
 ## Retrieval difficulty check (hard vs medium vs easy)
-Setup: 300 questions per level sampled from train, seed 42, BM25 k=5, titles only.
+Setup: 300 questions per level sampled from train, seed 42, BM25 k=5, titles only,
+run on the deduplicated pool (507,494 paragraphs).
 
 | Level | recall@5 | all gold found |
 |---|---|---|
-| easy | 0.737 | 0.527 |
+| easy | 0.738 | 0.530 |
 | medium | 0.647 | 0.360 |
-| hard | 0.648 | 0.360 |
+| hard | 0.650 | 0.363 |
 
 - All 7,405 Dev questions are labelled hard, so hard train questions match the final evaluation set.
 - Easy questions are clearly easier to retrieve for. Medium and hard are the same (sampling error about +/-0.03).
-"@ | Add-Content notes.md
+
+## Corpus
+- Pool: 507,494 paragraphs after whitespace-normalised deduplication
+  (973,367 collected, 509,300 after exact deduplication, 1,806 near-duplicate copies removed).
+- Before the fix, 35/500 development questions (7%) had a duplicate paragraph in their top 10,
+  wasting 43 of 5,000 retrieval slots (0.9%). After the fix: 0.
+
+## Question subsets (seed 42, sampled without replacement)
+- Development: 500 hard train questions, 398 bridge + 102 comparison
+  (stratified on the hard-train type mix). File: data/heldout_ids.json
+- Final evaluation: 1,000 Dev questions, 799 bridge + 201 comparison
+  (stratified on the Dev type mix). File: data/final_eval_ids.json. Frozen; evaluated once.
