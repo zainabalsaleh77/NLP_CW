@@ -30,3 +30,8 @@ dist/
 *.json
 *jsonl
 *.npy
+!data/dev_ids.json
+!data/heldout_ids.json
+!data/final_eval_ids.json
+results/
+perfect_pred.json
