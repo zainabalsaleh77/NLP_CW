@@ -27,23 +27,18 @@ from mistralai.client import Mistral
 def get_client():
     # Load environment variables from .env
     load_dotenv(ENV_PATH)
-
     api_key = os.getenv("MISTRAL_API_KEY")
-
     if not api_key:
-        raise ValueError(
-            "MISTRAL_API_KEY was not found. "
-            "Check your .env file."
-        )
+        raise ValueError("MISTRAL_API_KEY was not found. Check your .env file.")
 
-    # Initialise and reuse the API client
+    # Initialise API client
     client = Mistral(api_key=api_key)
 
     return client
 
 
 
-### CALL LANGUAGE MODEL
+### CALL LLM
 def call_llm(
     prompt,
     system_prompt=None,
@@ -55,10 +50,6 @@ def call_llm(
     # Validate prompt
     if not isinstance(prompt, str) or not prompt.strip():
         raise ValueError("Prompt must be a non-empty string.")
-
-    # Validate generation budget
-    if not isinstance(max_tokens, int) or max_tokens <= 0:
-        raise ValueError("max_tokens must be a positive integer.")
 
 
     ### CONSTRUCT MESSAGES
@@ -77,6 +68,7 @@ def call_llm(
 
 
     ### SEND API REQUEST
+    # if first client, loads API key and initialises. otherwise chached client is returned.
     client = get_client()
     start_time = time.perf_counter()
     response = client.chat.complete(
@@ -99,7 +91,7 @@ def call_llm(
     response_text = choice.message.content
 
     if not isinstance(response_text, str):
-        raise RuntimeError("Expected a text response from Mistral.")
+        raise RuntimeError("Expected a plain text response from Mistral.")
 
     response_text = response_text.strip()
 
@@ -109,7 +101,6 @@ def call_llm(
 
     ### EXTRACT TOKEN USAGE
     usage = response.usage
-
     if usage is None:
         raise RuntimeError("Mistral returned no token usage information.")
 
@@ -127,9 +118,7 @@ def call_llm(
         "total_tokens": total_tokens,
         "api_calls": 1,
         "runtime_seconds": elapsed_time,
-        "finish_reason": str(
-            getattr(choice.finish_reason, "value", choice.finish_reason)
-        )
+        "finish_reason": str(getattr(choice.finish_reason, "value", choice.finish_reason))
     }
 
 
