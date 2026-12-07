@@ -62,3 +62,11 @@ Test: paired bootstrap on EM and F1, 95% CI, two-sided, baseline listed first.
 - H2: E4 (type-aware) does not significantly beat E3. Development result: -0.2 EM.
 - H3: adding the question to the follow-up query (gap_plus_question) does not help E4.
 - Cost is reported as tokens per extra correct answer, not tested.
+
+@"
+
+## Frozen methodology
+Code, prompts and config frozen at commit 6744d4e8a0b52ebe35e46969e8f670e9c0bdc0ce (git tag ``frozen-methodology``).
+Final runs made from this state with ``--split final``, once per configuration.
+Model mistral-small-2603, temperature 0.0, seed 42 (set in config.py).
+"@ | Add-Content notes.md
