@@ -35,3 +35,4 @@ dist/
 !data/final_eval_ids.json
 results/
 perfect_pred.json
+results/

@@ -55,3 +55,10 @@ run on the deduplicated pool (507,494 paragraphs).
 | E4 gap_plus_question (k=5) | 0.448 | 0.566 | 0.820 | 0.686 | 2,389 |
 | E3 k=3 | 0.452 | 0.562 | 0.769 | 0.630 | 1,516 |
 | E3 k=10 | 0.488 | 0.604 | 0.889 | 0.808 | 4,010 |
+
+## Pre-registered hypotheses (final evaluation, 1,000 Dev questions)
+Test: paired bootstrap on EM and F1, 95% CI, two-sided, baseline listed first.
+- H1: E2, E3 and E4 each beat B-2k (same 2k paragraph budget). Development result: +4.8 to +5.6 EM.
+- H2: E4 (type-aware) does not significantly beat E3. Development result: -0.2 EM.
+- H3: adding the question to the follow-up query (gap_plus_question) does not help E4.
+- Cost is reported as tokens per extra correct answer, not tested.
