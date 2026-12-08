@@ -83,7 +83,7 @@ Paired bootstrap, 10,000 resamples, seed 42, 95% CI.
 Supplementary: E3 at k=3 / 5 / 10 (EM 0.452 / 0.460 / 0.488, F1 0.562 / 0.579 / 0.604;
 recall 0.769 / 0.831 / 0.889; tokens/q 1,516 / 2,204 / 4,010). Run first because E3 had the
 highest dev EM; E4 was added so A2 matches the group plan.
-E3 gap fallback rate rose with k: 0.062 at k=3 and 0.132 at k=10 (E4: 0.014 at k=5; E3 at k=5: TODO). B-2k cost per question: 803 tokens at k=3, 2,514 at k=10.
+E3 gap fallback rate rose with k: 0.062 at k=3 and 0.132 at k=10 (E4: 0.014 at k=5; E3 at k=5: 0.104). B-2k cost per question: 803 tokens at k=3, 2,514 at k=10.
 
 ## Hypotheses (final evaluation, 1,000 Dev questions)
 Wording agreed 7-8 Dec, after the development runs and before any final run. The first
