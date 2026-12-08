@@ -73,17 +73,52 @@ Paired bootstrap, 10,000 resamples, seed 42, 95% CI.
 
 - Retrieval (all rounds, E4): k=3 recall 0.758, all-found 0.602; k=5 recall 0.811, all-found 0.676;
   k=10 recall 0.872, all-found 0.772.
-- Cost per question (E4): k=3 1,679 tokens, 1.32 s; k=10 4,158 tokens, 2.26 s.
+- Cost per question (E4): k=3 1,679 tokens, 1.32 s; k=5 2,365 tokens; k=10 4,158 tokens, 2.26 s.
 - E4 EM by type (bridge / comparison): k=3 0.422 / 0.471; k=5 0.452 / 0.480; k=10 0.482 / 0.461.
 - Finding: E4 beats B-2k at every k and every CI excludes zero. The gain is stable at about +5 EM
   and comes almost entirely from bridge questions (rescued vs broken: 36 vs 11 at k=3,
   35 vs 8 at k=5, 41 vs 9 at k=10). Comparison questions show no detectable benefit
   (102 questions; rescued vs broken 2/3, 5/5, 4/7). Token cost per extra correct answer rises with k.
 
+Cost of each method at k=5 (vs B-2k): tokens per extra correct answer
+
+| Method | Extra correct answers | Tokens per extra correct |
+|---|---|---|
+| E2 | 24 | 19,141 |
+| E3 | 28 | 16,435 |
+| E4 | 27 | 20,022 |
+
 Supplementary: E3 at k=3 / 5 / 10 (EM 0.452 / 0.460 / 0.488, F1 0.562 / 0.579 / 0.604;
 recall 0.769 / 0.831 / 0.889; tokens/q 1,516 / 2,204 / 4,010). Run first because E3 had the
 highest dev EM; E4 was added so A2 matches the group plan.
-E3 gap fallback rate rose with k: 0.062 at k=3 and 0.132 at k=10 (E4: 0.014 at k=5; E3 at k=5: 0.104). B-2k cost per question: 803 tokens at k=3, 2,514 at k=10.
+E3 gap fallback rate rose with k: 0.062 at k=3, 0.104 at k=5 and 0.132 at k=10 (E4: 0.014 at k=5).
+B-2k cost per question: 803 tokens at k=3, 2,514 at k=10.
+
+## Failure analysis (development, E4 gap_only vs B-2k, k=5)
+Script: evaluation/failure_analysis.py. Auto-tags are pre-tags; the 40-question "wrong" sample
+was categorised by manual review of the logs (follow-up queries, retrieved titles, gold titles).
+CSV: results/analysis_E4_k5_wrong_categorised.csv (shared via Drive; results/ is git-ignored).
+
+- Broken (B-2k right, E4 wrong): 13 questions. Auto-tags: answer generation 6, format near-miss 4,
+  initial retrieval failure 2 (both comparison), needs review 1. Retrieval changed in 8 of 13
+  (new gold found 5, gold lost 3).
+- Rescued (B-2k wrong, E4 right): 40 questions. New gold paragraphs found in 33 of 40 (31 bridge).
+- Wrong (random sample of 40 of E4's failures), manual categories:
+
+| Category | Count | Share |
+|---|---|---|
+| Format or scoring mismatch (same answer, different wording) | 11 | 27.5% |
+| Gap identification failure (query restates the question or picks the wrong entity) | 9 | 22.5% |
+| Answer generation failure (gold retrieved, answer wrong or "unknown") | 8 | 20% |
+| Second retrieval failure (right query, BM25 does not return the gold paragraph) | 5 | 12.5% |
+| Initial retrieval failure (no gold in round 1 or 2) | 4 | 10% |
+| Query generation failure (right gap, query omits or misnames the entity) | 2 | 5% |
+| Label ambiguity (debatable gold answer) | 1 | 2.5% |
+
+- Gap identification is the main retrieval problem. All 8 comparison failures in the sample were
+  answer generation or format; none was retrieval.
+- Caveats: categories judged from queries and titles (gap note not in the CSV); a few rows are
+  borderline; 40-question sample of 271 failures; three rows have debatable gold labels.
 
 ## Hypotheses (final evaluation, 1,000 Dev questions)
 Wording agreed 7-8 Dec, after the development runs and before any final run. The first
@@ -98,9 +133,10 @@ counts only if the CI excludes zero.
 - H3 (question-type awareness): E4 differs from E3.
   Development: no clear difference (-0.2 EM, CI [-2.2, +1.8]).
 - H4 (question type): the effect of gap representation differs between bridge and comparison questions.
-  Development: not yet tested. Descriptively, gain over B-2k is larger on bridge (E2 +5.8, E3 +6.6,
-  E4 +6.8 EM) than on comparison (+1.0, +2.0, 0.0), but comparison has only 102 questions.
-  To do: bootstrap the difference of the two type-level differences.
+  Development: suggestive, not conclusive. EM gain over B-2k on bridge (n=398) / comparison (n=102):
+  E2 +5.8 / +1.0, E3 +6.5 / +2.0, E4 +6.8 / +0.0. All bridge gains are significant, no comparison gain is.
+  Interaction (bridge gain - comparison gain, stratified bootstrap): E2 +4.8 [-2.3, +12.0],
+  E3 +4.6 [-1.6, +10.8], E4 +6.8 [+0.1, +13.6]. Only E4 excludes zero, and only just (3 tests, no correction).
 - Also compared: E4 gap_only vs gap_plus_question (A1). Dev EM 0.458 vs 0.448.
 - Cost is reported as tokens per extra correct answer, not tested.
 
@@ -108,8 +144,11 @@ counts only if the CI excludes zero.
 Code, prompts and config frozen at commit 6744d4e8a0b52ebe35e46969e8f670e9c0bdc0ce (git tag `frozen-methodology`).
 Final runs made from this state with `--split final`, once per configuration.
 Model mistral-small-2603, temperature 0.0, seed 42 (set in config.py).
+Evaluation-only changes after the freeze (failure_analysis.py added; H4 interaction test added to compare_runs.py) do not affect the methodology.
 
 ## Report caveats
 - Tokens consumed by failed API attempts (retries) are not included in reported cost.
 - First B-k dev run used 2 workers (10/500 rate-limit failures, rerun with 1 worker); all other runs used 1 worker.
 - Each method runs in its own process, so the retrieval cache is not shared between methods.
+- Exact match understates E4: about a quarter of failures in the manual sample are wording or scoring
+  differences, so report F1 next to EM.
