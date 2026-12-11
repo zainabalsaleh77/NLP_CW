@@ -4,3 +4,41 @@ __pycache__/
 pool.jsonl
 bm25_index/
 retrieval_cache.json
+# API keys & environment variables
+.env
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Packaging & builds
+build/
+dist/
+*.egg-info/
+
+# Testing & Jupyter
+.pytest_cache/
+.coverage
+.ipynb_checkpoints/
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
+
+# Data
+*.json
+*jsonl
+*.npy
+!data/dev_ids.json
+!data/heldout_ids.json
+!data/final_eval_ids.json
+results/
+perfect_pred.json
+results/
