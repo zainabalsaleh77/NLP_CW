@@ -14,6 +14,13 @@
 - Indexed string: title + ". " + text
 - Stopwords: "en"
 - Stemmer: English (PyStemmer)
+- BM25 parameters: library defaults
+
+## Splits
+- Held-out: 500 hard train questions (400 bridge, 100 comparison), seed 42
+- Dev bridge share: 0.7992 (5918 bridge, 1487 comparison, 7405 total)
+- Dev IDs: 7,405
+- Dev IDs: 7,405
 
 ## Question subsets (seed 42, sampled without replacement)
 - Development: 500 hard train questions, 398 bridge + 102 comparison
@@ -171,3 +178,4 @@ Evaluation-only changes after the freeze (failure_analysis.py added; H4 interact
 - Each method runs in its own process, so the retrieval cache is not shared between methods.
 - Exact match understates E4: about a quarter of failures in the manual sample are wording or scoring
   differences, so report F1 next to EM.
+"@ | Add-Content notes.md
