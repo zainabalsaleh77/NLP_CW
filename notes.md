@@ -17,6 +17,7 @@
 - Held-out: 500 hard train questions (400 bridge, 100 comparison), seed 42
 - Dev bridge share: 0.7992 (5918 bridge, 1487 comparison, 7405 total)
 - Dev IDs: 7,405
+- Dev IDs: 7,405
 
 @"
 
