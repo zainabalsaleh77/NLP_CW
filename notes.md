@@ -140,6 +140,25 @@ counts only if the CI excludes zero.
 - Also compared: E4 gap_only vs gap_plus_question (A1). Dev EM 0.458 vs 0.448.
 - Cost is reported as tokens per extra correct answer, not tested.
 
+## Final evaluation (1,000 Dev questions, k=5, frozen commit 6744d4e)
+
+| Run | EM | F1 | Bridge EM | Comparison EM | recall | all gold found | tokens/q |
+|---|---|---|---|---|---|---|---|
+| B-k | 0.384 | 0.496 | 0.347 | 0.532 | 0.647 | 0.375 | 690 |
+| B-2k | 0.420 | 0.531 | 0.374 | 0.602 | 0.724 | 0.493 | 1,292 |
+| E2 | 0.498 | 0.627 | 0.474 | 0.592 | 0.840 | 0.718 | 2,218 |
+| E3 | 0.498 | 0.623 | 0.472 | 0.602 | 0.840 | 0.720 | 2,220 |
+| E4 | 0.490 | 0.618 | 0.462 | 0.602 | 0.836 | 0.707 | 2,383 |
+
+Final hypothesis results (paired bootstrap, 10,000 resamples, seed 42, 95% CI):
+- H1 supported: E2/E3/E4 vs B-2k +7.8 [+5.6, +10.0] / +7.8 [+5.6, +9.9] / +7.0 [+4.7, +9.2] EM.
+- H2 no difference: E3 vs E2 0.0 [-1.6, +1.6].
+- H3 no difference: E4 vs E3 -0.8 [-2.3, +0.7].
+- H4: gain over B-2k is larger on bridge (+10.0 / +9.8 / +8.8 EM) than on comparison (-1.0 / 0.0 / 0.0);
+  interaction +11.0 [+6.0, +16.0] / +9.8 [+5.3, +14.3] / +8.8 [+3.5, +13.9], all significant.
+  Differences between representations do not vary by type (E3 vs E2 -1.2 [-5.8, +3.2]; E4 vs E3 -1.0 [-5.2, +3.2]).
+- Tokens per extra correct answer vs B-2k: E2 11,872; E3 11,908; E4 15,594.
+
 ## Frozen methodology
 Code, prompts and config frozen at commit 6744d4e8a0b52ebe35e46969e8f670e9c0bdc0ce (git tag `frozen-methodology`).
 Final runs made from this state with `--split final`, once per configuration.
