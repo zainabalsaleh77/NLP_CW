@@ -119,6 +119,14 @@ CSV: results/analysis_E4_k5_wrong_categorised.csv (shared via Drive; results/ is
   answer generation or format; none was retrieval.
 - Caveats: categories judged from queries and titles (gap note not in the CSV); a few rows are
   borderline; 40-question sample of 271 failures; three rows have debatable gold labels.
+  ### Final run (E4 gap_only vs B-2k, k=5, 1,000 Dev questions)
+- Broken (B-2k right, E4 wrong): 32. Rescued (B-2k wrong, E4 right): 102, of which 84 (81 bridge) got new gold paragraphs.
+- Manual categories, random sample of 40 E4 failures (results/analysis_E4_k5_final_wrong_categorised.csv):
+  format/scoring 17, gap identification 6, answer generation 5, initial retrieval 5, second retrieval 2,
+  query generation 2, label ambiguity 2, classification 1.
+- About 47% of the sample are not real errors (same answer in different wording, or debatable gold), so EM understates E4; report F1 next to EM.
+- Comparison failures in the sample (9) include 3 retrieval cases (one genuine type misclassification).
+- One auto-tagged classification failure was spurious (gold type label is "bridge" for a comparison question).
 
 ## Hypotheses (final evaluation, 1,000 Dev questions)
 Wording agreed 7-8 Dec, after the development runs and before any final run. The first
