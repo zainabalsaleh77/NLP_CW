@@ -1,79 +1,400 @@
-## Evaluation and reproduction
 
-### What is evaluated
-- Task: HotpotQA distractor, open-domain setting (retrieval over a pooled corpus of 507,494 paragraphs, BM25 via bm25s), answered by `mistral-small-2603` (temperature 0.0, seed 42).
-- Methods: B-k (single round, k paragraphs), B-2k (single round, 2k paragraphs), E2 (free-text gap), E3 (generic structured gap), E4 (question-type-aware gap, `gap_only` follow-up queries). Default k = 5.
-- Development set: 500 hard train questions (398 bridge, 102 comparison), `data/heldout_ids.json`. All prompts, settings and ablations were chosen on this set only.
-- Final evaluation: 1,000 questions sampled from the Dev split (799 bridge, 201 comparison, seed 42, stratified on the Dev type mix), `data/final_eval_ids.json`. Frozen before the final runs and evaluated once per method.
-- Frozen code state: git tag `frozen-methodology` (commit `6744d4e8a0b52ebe35e46969e8f670e9c0bdc0ce`).
+# Investigating Gap Representations for Iterative Retrieval in Multi-Hop Question Answering
 
-### Setup
-```
+6CCSANLP Natural Language Processing Coursework  
+King's College London
+
+## Overview
+
+This project investigates how different representations of missing information affect iterative retrieval in multi-hop question answering.
+
+We use HotpotQA, BM25 retrieval and Mistral Small. The approach is training-free and does not require model fine-tuning.
+
+## Experimental Methods
+
+| Method | Description | Paragraphs (k=5) | LLM Calls |
+|---|---|---:|---:|
+| B-k | Standard RAG | 5 | 1 |
+| B-2k | Standard RAG with more evidence | 10 | 1 |
+| E2 | Iterative RAG with free-text gaps | 10 | 2 |
+| E3 | Iterative RAG with generic structured gaps | 10 | 2 |
+| E4 | Iterative RAG with question-type-aware structured gaps | 10 | 2 |
+
+All methods use the same corpus, retriever, language model and final answer prompt.
+
+## Repository Structure
+
+| File or Directory | Description |
+|---|---|
+| `config.py` | Shared paths and configuration settings |
+| `requirements.txt` | Python dependencies |
+| `data_prep/` | Dataset preparation, corpus construction and indexing |
+| `scripts/retrieval.py` | BM25 retrieval |
+| `scripts/llm.py` | Mistral API calls |
+| `scripts/prompts.py` | Answer and gap prompts |
+| `scripts/gap.py` | Gap identification and parsing |
+| `scripts/pipeline.py` | Implementation of the five experimental methods |
+| `evaluation/` | Experiment runner, evaluation and analysis scripts |
+| `tests/` | Functional and integration tests |
+| `data/` | Generated corpus, index and question subset IDs |
+| `results/` | Generated experiment results |
+| `predictions/` | Final Dev predictions |
+| `notes.md` | Experimental results and analysis |
+
+## 1. Environment Setup
+
+The project was developed using Python 3.14.3.
+
+Run all commands from the repository root.
+
+Create a virtual environment:
+
+```bash
 python -m venv .venv
-.venv\Scripts\activate          # Windows PowerShell
-pip install -r requirements.txt
 ```
-Create a `.env` file in the repo root containing your Mistral key as `MISTRAL_API_KEY=...` **[check variable name against config.py]**. `.env` is git-ignored; never commit it.
-The corpus and BM25 index must exist before running (see the data preparation section; the pool has 507,494 paragraphs).
 
-### Running experiments
-All commands run from the repo root. Results go to `results/<run_name>/` (git-ignored).
+Activate it on Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
 ```
-python evaluation/run_experiment.py --method B-k  --split final --k 5 --workers 1
+
+Or on Linux/macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+Install the required packages:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Create a `.env` file in the repository root containing your Mistral API key:
+
+```env
+MISTRAL_API_KEY=your_api_key_here
+```
+
+The `.env` file is git-ignored and should not be committed.
+
+## 2. Dataset and Index Preparation
+
+We use the distractor configuration of HotpotQA.
+
+The retrieval corpus contains all context paragraphs from the Train and Validation splits. Whitespace is normalised before removing duplicates based on title and text.
+
+| Corpus Statistic | Count |
+|---|---:|
+| Paragraphs before deduplication | 973,367 |
+| Paragraphs after deduplication | 507,494 |
+
+Build the paragraph corpus:
+
+```bash
+python data_prep/build_pool.py
+```
+
+Build the BM25 index:
+
+```bash
+python data_prep/build_index.py
+```
+
+The corpus and index are saved in `data/`. They only need to be rebuilt if the corpus or indexing settings change.
+
+## 3. Running the Pipeline
+
+All five methods can be accessed through the `run_pipeline()` function.
+
+```python
+from scripts.pipeline import run_pipeline
+
+result = run_pipeline(
+    question="Which filmmaker is younger, Géza von Cziffra or John Sayles?",
+    method="E4",
+    k=5,
+    query_strategy="gap_only"
+)
+
+print(result["answer"])
+```
+
+Parameters:
+
+- `question`: The question to answer.
+- `method`: B-k, B-2k, E2, E3 or E4.
+- `k`: Base retrieval budget (default: 5).
+- `query_strategy`: `gap_only` or `gap_plus_question` (default: `gap_only`).
+
+The pipeline returns a dictionary containing the answer, retrieved paragraphs, gap information, follow-up queries, predicted question type, token usage and runtime.
+
+## 4. Experimental Settings
+
+All shared settings are stored in `config.py`.
+
+| Setting | Value |
+|---|---|
+| Retriever | BM25s |
+| BM25 variant | Lucene |
+| k1 | 1.5 |
+| b | 0.75 |
+| Stopwords | English |
+| Stemming | English PyStemmer |
+| Model | mistral-small-2603 |
+| Temperature | 0.0 |
+| Random seed | 42 |
+| Maximum answer tokens | 64 |
+| Maximum gap tokens | 512 |
+| API timeout | 60 seconds |
+| Default k | 5 |
+| Default query strategy | gap_only |
+
+## 5. Evaluation Subsets
+
+| | Development | Final Evaluation |
+|---|---|---|
+| Dataset split | Train (hard questions) | Dev |
+| Questions | 500 | 1,000 |
+| Bridge | 398 | 799 |
+| Comparison | 102 | 201 |
+| Sampling seed | 42 | 42 |
+
+The subsets are stored in:
+
+- `data/heldout_ids.json`
+- `data/final_eval_ids.json`
+
+Development experiments and ablations use the 500 held-out Train questions.
+
+The final evaluation subset was fixed before the final runs. Each method was evaluated once on the same 1,000 questions.
+
+The frozen methodology is available at git tag `frozen-methodology` (commit `6744d4e8a0b52ebe35e46969e8f670e9c0bdc0ce`).
+
+
+### 6. Regenerating Question Subsets
+
+The question subsets are defined using saved question IDs to ensure all methods are evaluated on the same questions.
+
+To regenerate the subset files, run:
+
+```bash
+python data_prep/make_splits.py
+```
+
+The expected subsets are:
+
+| File | Questions | Bridge | Comparison |
+|---|---:|---:|---:|
+| `data/heldout_ids.json` | 500 | 398 | 102 |
+| `data/final_eval_ids.json` | 1,000 | 799 | 201 |
+
+Both subsets are generated using stratified sampling with seed 42.
+
+The development subset contains hard questions from the Train split. The final evaluation subset contains questions from the Dev split.
+
+Use the original saved ID files when reproducing the reported experiments. Do not change the sampling settings or question IDs between experimental runs.
+
+
+## 7. Running Experiments
+
+Run the following commands to reproduce the five main experiments:
+
+```bash
+python evaluation/run_experiment.py --method B-k --split final --k 5 --workers 1
+
 python evaluation/run_experiment.py --method B-2k --split final --k 5 --workers 1
-python evaluation/run_experiment.py --method E2   --split final --k 5 --workers 1
-python evaluation/run_experiment.py --method E3   --split final --k 5 --workers 1
-python evaluation/run_experiment.py --method E4   --split final --k 5 --query-strategy gap_only --workers 1
-```
-Use `--split heldout` for the 500-question development set; `--n 3` runs a quick test on the first questions; `--tag NAME` adds a suffix to the run folder.
-- Run folders are named `<method>_k<k>[_<query-strategy>]_<split>`, for example `E4_k5_gap_only_final`.
-- Each run saves `log.jsonl` (one record per question), `failures.jsonl`, `predictions.json` (official HotpotQA format, `sp` empty) and `metrics.json`.
-- The runner retries failed API calls with delays of 5, 20, 60 and 120 seconds and resumes if a run is interrupted: rerun the same command. Tokens used by failed attempts are not counted in the reported cost.
-- Use `--workers 1` to avoid rate-limit errors. A full set of five final runs takes roughly 1.5 to 2 hours.
-- Do not run `--split final` before the methodology is frozen, and do not rerun it to improve a score.
 
-### Scoring
-- Answer EM and F1 use the official `hotpot_evaluate_v1.py` functions (`evaluation/evaluate.py` imports them), so a missing answer counts as 0. We report answer EM/F1 only; no supporting-fact predictions are made, so the official script's `sp_*` and `joint_*` metrics are 0 by design.
-- Retrieval metrics are computed from gold paragraph titles: recall (share of gold titles retrieved) and all-gold-found (every gold title retrieved), over all rounds, split by bridge and comparison.
-- Cost: API calls, input and output tokens, and runtime per question (in `metrics.json`).
+python evaluation/run_experiment.py --method E2 --split final --k 5 --workers 1
 
-### Comparing runs (significance and H1 to H4)
+python evaluation/run_experiment.py --method E3 --split final --k 5 --workers 1
+
+python evaluation/run_experiment.py --method E4 --split final --k 5 --query-strategy gap_only --workers 1
 ```
+
+Additional options:
+
+- `--split heldout`: Use the 500-question development subset.
+- `--n 3`: Run a quick test on three questions.
+- `--tag NAME`: Add a suffix to the run folder.
+
+Use one worker to reduce API rate-limit errors. The runner retries temporary API failures and saves completed results. If a run is interrupted, rerun the same command to resume it.
+
+Use a separate tag for quick tests to avoid mixing them with full experiment results.
+
+### Output Files
+
+Results are saved in `results/<run_name>/`.
+
+For example, `results/E4_k5_gap_only_final/` contains:
+
+| File | Description |
+|---|---|
+| `log.jsonl` | Individual question results |
+| `failures.jsonl` | Failed runs |
+| `predictions.json` | Predictions in HotpotQA format |
+| `metrics.json` | Evaluation metrics and computational statistics |
+
+The results directory is git-ignored.
+
+## 8. Ablation Experiments
+
+All ablations use the held-out development subset.
+
+### A1: Query Construction
+
+Compare the generated follow-up query alone with the query combined with the original question.
+
+```bash
+python evaluation/run_experiment.py --method E4 --split heldout --k 5 --query-strategy gap_only --workers 1
+
+python evaluation/run_experiment.py --method E4 --split heldout --k 5 --query-strategy gap_plus_question --workers 1
+```
+
+### A2: Retrieval Budget
+
+Compare E4 at different retrieval budgets against B-2k at the same total paragraph budget.
+
+```bash
+python evaluation/run_experiment.py --method E4 --split heldout --k 3 --query-strategy gap_only --workers 1
+
+python evaluation/run_experiment.py --method E4 --split heldout --k 5 --query-strategy gap_only --workers 1
+
+python evaluation/run_experiment.py --method E4 --split heldout --k 10 --query-strategy gap_only --workers 1
+
+python evaluation/run_experiment.py --method B-2k --split heldout --k 3 --workers 1
+
+python evaluation/run_experiment.py --method B-2k --split heldout --k 5 --workers 1
+
+python evaluation/run_experiment.py --method B-2k --split heldout --k 10 --workers 1
+```
+
+The supplementary E3 ablation can be reproduced using the same iterative experiment commands with `--method E3`.
+
+## 9. Evaluation Metrics
+
+We report:
+
+- Exact Match (EM) and F1 using the official HotpotQA scoring functions.
+- Supporting-document recall and all-support rate, based on gold supporting titles.
+- Performance on bridge and comparison questions.
+- Second-round evidence recovery.
+- Question-type classification accuracy for E4.
+- Gap fallback rate.
+- API calls, token usage and runtime.
+
+Supporting-fact predictions are not generated. Therefore, official supporting-fact and joint scores are not reported.
+
+Token usage excludes failed API attempts.
+
+## 10. Statistical Comparisons
+
+Run the following commands to compare the final results:
+
+```bash
 python evaluation/compare_runs.py B-2k_k5_final E2_k5_final E3_k5_final E4_k5_gap_only_final --split final
+
 python evaluation/compare_runs.py E2_k5_final E3_k5_final --split final
+
 python evaluation/compare_runs.py E3_k5_final E4_k5_gap_only_final --split final
+
 python evaluation/compare_runs.py B-k_k5_final B-2k_k5_final --split final
 ```
-The first run listed is the baseline. The script reports paired-bootstrap differences in EM and F1 (10,000 resamples, seed 42, 95% CI), rescued vs broken questions, the EM gain on bridge and comparison questions with the H4 interaction (bridge gain minus comparison gain, bootstrapped within each type), and tokens per extra correct answer. A difference counts as significant only when its CI excludes zero.
 
-### Failure analysis
-```
+The first run listed is the baseline.
+
+The script calculates:
+
+- Paired differences in EM and F1.
+- Bootstrap 95% confidence intervals using 10,000 resamples and seed 42.
+- Rescued and broken predictions.
+- Performance differences across question types.
+- Bridge-minus-comparison interactions.
+- Additional tokens per additional correct answer.
+
+A difference is considered statistically significant when its confidence interval excludes zero.
+
+## 11. Failure Analysis
+
+Generate CSV files for manual failure analysis:
+
+```bash
 python evaluation/failure_analysis.py B-2k_k5_final E4_k5_gap_only_final --which wrong --sample 40 --split final
+
 python evaluation/failure_analysis.py B-2k_k5_final E4_k5_gap_only_final --which broken --split final
+
 python evaluation/failure_analysis.py B-2k_k5_final E4_k5_gap_only_final --which rescued --split final
 ```
-This writes CSVs to `results/analysis_<baseline>__<second>__<which>.csv` with the question, gold and predicted answers, retrieved titles, follow-up queries, evidence change and an automatic pre-tag (`auto_category`). The `my_category` and `notes` columns hold the manual categories used in the report.
 
-### Validating the predictions file with the official script
-```
+The CSV files are saved in `results/`.
+
+They contain questions, gold answers, predicted answers, retrieved titles, follow-up queries and evidence changes.
+
+The `my_category` and `notes` columns contain the manual annotations used for the failure analysis in the report.
+
+## 12. Official HotpotQA Evaluation
+
+Create the gold evaluation file for our 1,000-question final subset:
+
+```bash
 python -c "import json, sys; sys.path.insert(0,'evaluation'); import evaluate as ev; from datasets import load_dataset; ids=json.load(open('data/final_eval_ids.json'))['ids']; print(ev.write_original_format(load_dataset('hotpotqa/hotpot_qa','distractor')['validation'], 'results/final_gold_subset.json', ids))"
+```
+
+Evaluate the E4 predictions using the official script:
+
+```bash
 python evaluation/hotpot_evaluate_v1.py results/E4_k5_gap_only_final/predictions.json results/final_gold_subset.json
 ```
-Expected: the first command prints `1000`; the second prints `em` 0.49 and `f1` 0.618, matching `metrics.json`. The long list of "missing sp fact" lines is expected. The checked Dev predictions are in `predictions/dev_predictions.json` (E4, 1,000 of the 7,405 Dev questions).
 
-### Final results (1,000 Dev questions, k = 5)
-| Run | EM | F1 | Bridge EM | Comparison EM |
-|---|---|---|---|---|
+The expected answer scores are EM = 0.490 and F1 = 0.618.
+
+Warnings about missing supporting facts are expected because our system does not predict supporting sentences.
+
+The submitted Dev predictions are stored in `predictions/dev_predictions.json`. They contain E4 predictions for the 1,000-question final evaluation subset.
+
+## 13. Final Results
+
+Results on the 1,000-question HotpotQA Dev subset with k = 5:
+
+| Method | EM | F1 | Bridge EM | Comparison EM |
+|---|---:|---:|---:|---:|
 | B-k | 0.384 | 0.496 | 0.347 | 0.532 |
 | B-2k | 0.420 | 0.531 | 0.374 | 0.602 |
 | E2 | 0.498 | 0.627 | 0.474 | 0.592 |
 | E3 | 0.498 | 0.623 | 0.472 | 0.602 |
 | E4 | 0.490 | 0.618 | 0.462 | 0.602 |
 
-The full tables, hypothesis outcomes and failure analysis are in `notes.md`. Reproduced numbers can differ slightly because model outputs are not guaranteed to be bit-identical across API calls, even at temperature 0.
+Further results, statistical comparisons and failure analysis are available in `notes.md` and the coursework report.
 
-### Tests
+## 14. Testing
+
+Run the implementation tests:
+
+```bash
+python tests/test_tokeniser.py
+python tests/test_retrieval.py
+python tests/test_llm.py
+python tests/test_prompts.py
+python tests/test_gap.py
+python tests/test_pipeline.py
 ```
+
+Run the evaluation tests:
+
+```bash
 python evaluation/test_evaluate.py
 ```
-Checks the scorer against the official script (perfect predictions, empty answers, missing predictions).
+
+Tests involving live Mistral API calls require an API key and consume API credits.
+
+## 15. Reproducibility Notes
+
+- Package versions are pinned in `requirements.txt`.
+- All methods use the same fixed corpus and model version.
+- Development and final evaluation question IDs are saved.
+- Malformed gap outputs fall back to the original question.
+- The experiment runner handles temporary API failures.
+- Hosted LLM outputs are not guaranteed to be identical across runs, even with temperature 0 and a fixed seed.
+
+Reproduced results may therefore differ slightly from the reported results.
