@@ -173,7 +173,7 @@ The final evaluation subset was fixed before the final runs. Each method was eva
 The frozen methodology is available at git tag `frozen-methodology` (commit `6744d4e8a0b52ebe35e46969e8f670e9c0bdc0ce`).
 
 
-### 6. Regenerating Question Subsets
+## 6. Regenerating Question Subsets
 
 The question subsets are defined using saved question IDs to ensure all methods are evaluated on the same questions.
 
