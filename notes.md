@@ -14,13 +14,6 @@
 - Indexed string: title + ". " + text
 - Stopwords: "en"
 - Stemmer: English (PyStemmer)
-- BM25 parameters: library defaults
-
-## Splits
-- Held-out: 500 hard train questions (400 bridge, 100 comparison), seed 42
-- Dev bridge share: 0.7992 (5918 bridge, 1487 comparison, 7405 total)
-- Dev IDs: 7,405
-- Dev IDs: 7,405
 
 ## Question subsets (seed 42, sampled without replacement)
 - Development: 500 hard train questions, 398 bridge + 102 comparison
@@ -45,10 +38,12 @@ run on the deduplicated pool (507,494 paragraphs).
 - Easy questions are clearly easier to retrieve for. Medium and hard are the same (sampling error about +/-0.03).
 
 ## Use of Dev data
-- No Dev question has been run through the pipeline for tuning, ablations or failure analysis.
+- No Dev question was run through the pipeline for tuning, ablations or development failure analysis.
   All development work uses the 500 held-out train questions.
 - Dev gold answers were used once, only to test the scorer against the official script.
 - The final subset was chosen from Dev IDs and the bridge/comparison share only.
+- The final evaluation (1,000 Dev questions) was run once per configuration after the freeze.
+- Integration examples used during pipeline development: [TO CONFIRM with Rida that all were held-out train questions].
 
 ## Development results (500 held-out train questions, k=5)
 
@@ -126,14 +121,6 @@ CSV: results/analysis_E4_k5_wrong_categorised.csv (shared via Drive; results/ is
   answer generation or format; none was retrieval.
 - Caveats: categories judged from queries and titles (gap note not in the CSV); a few rows are
   borderline; 40-question sample of 271 failures; three rows have debatable gold labels.
-  ### Final run (E4 gap_only vs B-2k, k=5, 1,000 Dev questions)
-- Broken (B-2k right, E4 wrong): 32. Rescued (B-2k wrong, E4 right): 102, of which 84 (81 bridge) got new gold paragraphs.
-- Manual categories, random sample of 40 E4 failures (results/analysis_E4_k5_final_wrong_categorised.csv):
-  format/scoring 17, gap identification 6, answer generation 5, initial retrieval 5, second retrieval 2,
-  query generation 2, label ambiguity 2, classification 1.
-- About 47% of the sample are not real errors (same answer in different wording, or debatable gold), so EM understates E4; report F1 next to EM.
-- Comparison failures in the sample (9) include 3 retrieval cases (one genuine type misclassification).
-- One auto-tagged classification failure was spurious (gold type label is "bridge" for a comparison question).
 
 ## Hypotheses (final evaluation, 1,000 Dev questions)
 Wording agreed 7-8 Dec, after the development runs and before any final run. The first
@@ -173,6 +160,27 @@ Final hypothesis results (paired bootstrap, 10,000 resamples, seed 42, 95% CI):
   interaction +11.0 [+6.0, +16.0] / +9.8 [+5.3, +14.3] / +8.8 [+3.5, +13.9], all significant.
   Differences between representations do not vary by type (E3 vs E2 -1.2 [-5.8, +3.2]; E4 vs E3 -1.0 [-5.2, +3.2]).
 - Tokens per extra correct answer vs B-2k: E2 11,872; E3 11,908; E4 15,594.
+- B-k vs B-2k (budget alone): +3.6 EM [+1.9, +5.3]; bridge +2.8 [+1.0, +4.5], comparison +7.0 [+2.5, +11.4];
+  interaction -4.2 [-9.3, +0.8] (not significant); 16,699 tokens per extra correct answer.
+
+### Failure analysis (final run, E4 gap_only vs B-2k, k=5)
+- Broken (B-2k right, E4 wrong): 32. Rescued (B-2k wrong, E4 right): 102, of which 84 (81 bridge) got new gold paragraphs.
+- Manual categories, random sample of 40 E4 failures (results/analysis_E4_k5_final_wrong_categorised.csv):
+
+| Category | Count | Share |
+|---|---|---|
+| Format or scoring mismatch | 17 | 42.5% |
+| Gap identification failure | 6 | 15% |
+| Answer generation failure | 5 | 12.5% |
+| Initial retrieval failure | 5 | 12.5% |
+| Second retrieval failure | 2 | 5% |
+| Query generation failure | 2 | 5% |
+| Label ambiguity | 2 | 5% |
+| Classification failure | 1 | 2.5% |
+
+- About 47% of the sample are not real errors (same answer in different wording, or debatable gold), so EM understates E4; report F1 next to EM.
+- Comparison failures in the sample (9) include 3 retrieval cases (one genuine type misclassification).
+- One auto-tagged classification failure was spurious (gold type label is "bridge" for a comparison question).
 
 ## Frozen methodology
 Code, prompts and config frozen at commit 6744d4e8a0b52ebe35e46969e8f670e9c0bdc0ce (git tag `frozen-methodology`).
@@ -184,6 +192,6 @@ Evaluation-only changes after the freeze (failure_analysis.py added; H4 interact
 - Tokens consumed by failed API attempts (retries) are not included in reported cost.
 - First B-k dev run used 2 workers (10/500 rate-limit failures, rerun with 1 worker); all other runs used 1 worker.
 - Each method runs in its own process, so the retrieval cache is not shared between methods.
-- Exact match understates E4: about a quarter of failures in the manual sample are wording or scoring
-  differences, so report F1 next to EM.
-"@ | Add-Content notes.md
+- Exact match understates E4: 27.5% of the dev failure sample and 42.5% of the final failure sample are
+  wording or scoring differences, so report F1 next to EM.
+- Comparison results are less precise (102 dev / 201 final questions); H4 conclusions on comparison are limited by this.
