@@ -4,6 +4,10 @@
 6CCSANLP Natural Language Processing Coursework  
 King's College London
 
+## GitHub Repository
+
+The complete source code, experiment configurations and evaluation scripts are available in our [GitHub repository](https://github.com/zainabalsaleh77/NLP_CW).
+
 ## Overview
 
 This project investigates how different representations of missing information affect iterative retrieval in multi-hop question answering.
@@ -45,7 +49,14 @@ All methods use the same corpus, retriever, language model and final answer prom
 
 The project was developed using Python 3.14.3.
 
-Run all commands from the repository root.
+Clone the repository:
+
+```bash
+git clone https://github.com/zainabalsaleh77/NLP_CW.git
+cd NLP_CW
+```
+
+Run all subsequent commands from the repository root.
 
 Create a virtual environment:
 
