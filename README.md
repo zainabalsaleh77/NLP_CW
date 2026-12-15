@@ -43,7 +43,6 @@ All methods use the same corpus, retriever, language model and final answer prom
 | `data/` | Generated corpus, index and question subset IDs |
 | `results/` | Generated experiment results |
 | `predictions/` | Final Dev predictions |
-| `notes.md` | Experimental results and analysis |
 
 ## 1. Environment Setup
 
@@ -373,7 +372,7 @@ Results on the 1,000-question HotpotQA Dev subset with k = 5:
 | E3 | 0.498 | 0.623 | 0.472 | 0.602 |
 | E4 | 0.490 | 0.618 | 0.462 | 0.602 |
 
-Further results, statistical comparisons and failure analysis are available in `notes.md` and the coursework report.
+Further results, statistical comparisons and failure analysis are available in the coursework report.
 
 ## 14. Testing
 
